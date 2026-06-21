@@ -23,6 +23,9 @@ export default async function Header() {
           </Link>
           {user ? (
             <>
+              <Link href="/account" className="hover:text-primary">
+                个人中心
+              </Link>
               <Link href="/orders" className="hover:text-primary">
                 我的订单
               </Link>
