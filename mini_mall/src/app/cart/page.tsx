@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import CartItemRow from "@/components/cart/CartItemRow";
 import CartSummary from "@/components/cart/CartSummary";
+import CheckoutButton from "@/components/cart/CheckoutButton";
 
 export const metadata: Metadata = {
   title: "购物车 - Mini Mall",
@@ -111,11 +112,7 @@ export default async function CartPage() {
           membershipLevel={user.membershipLevel}
         />
 
-        <button
-          className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary-dark transition-colors"
-        >
-          提交订单
-        </button>
+        <CheckoutButton />
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 
@@ -141,4 +142,15 @@ export async function clearSession(): Promise<void> {
     path: "/",
     maxAge: 0,
   });
+}
+
+// ─── Admin Helpers ─────────────────────────────────────────
+
+export function requireAdmin(
+  session: { userId: string; role: string } | null
+): NextResponse | null {
+  if (!session || session.role !== "admin") {
+    return NextResponse.json({ error: "无权限" }, { status: 403 });
+  }
+  return null;
 }

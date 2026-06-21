@@ -10,18 +10,19 @@ export default function ProductSearch() {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      const params = new URLSearchParams(searchParams.toString());
+      // 用 window.location.search 获取最新 URL，不依赖 searchParams（避免翻页触发）
+      const params = new URLSearchParams(window.location.search);
       if (value) {
         params.set("q", value);
       } else {
         params.delete("q");
       }
       params.delete("page"); // 搜索后回到第一页
-      router.push(`/?${params.toString()}`);
+      router.replace(`/?${params.toString()}`);
     }, 300);
 
     return () => clearTimeout(timeout);
-  }, [value, router, searchParams]);
+  }, [value, router]); // 仅依赖用户输入 value，不受翻页/searchParams 变化影响
 
   return (
     <div className="relative">

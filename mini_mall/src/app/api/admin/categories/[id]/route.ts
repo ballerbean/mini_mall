@@ -1,14 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { getSession, requireAdmin } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
-
-function requireAdmin(session: { userId: string; role: string } | null) {
-  if (!session || session.role !== "admin") {
-    return NextResponse.json({ error: "无权限" }, { status: 403 });
-  }
-  return null;
-}
 
 // GET /api/admin/categories/[id] — 获取分类详情
 export async function GET(

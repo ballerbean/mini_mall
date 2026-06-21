@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const q = searchParams.get("q") || "";
   const category = searchParams.get("category") || "";
   const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-  const pageSize = 9;
+  const pageSize = 12;
 
   const where: Record<string, unknown> = {};
   if (q) {

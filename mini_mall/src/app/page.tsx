@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import ProductSearch from "@/components/products/ProductSearch";
 import CategoryFilter from "@/components/products/CategoryFilter";
@@ -5,7 +6,7 @@ import ProductGrid from "@/components/products/ProductGrid";
 import Pagination from "@/components/ui/Pagination";
 import type { Prisma } from "@prisma/client";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 export default async function HomePage({
   searchParams,
@@ -46,11 +47,15 @@ export default async function HomePage({
   return (
     <div>
       {/* 搜索框 */}
-      <ProductSearch />
+      <Suspense fallback={<div className="h-10" />}>
+        <ProductSearch />
+      </Suspense>
 
       {/* 分类筛选 */}
       <div className="mt-4">
-        <CategoryFilter categories={categories} />
+        <Suspense fallback={<div className="h-8" />}>
+          <CategoryFilter categories={categories} />
+        </Suspense>
       </div>
 
       {/* 结果统计 */}
@@ -65,7 +70,9 @@ export default async function HomePage({
       </div>
 
       {/* 分页 */}
-      <Pagination current={page} total={total} pageSize={PAGE_SIZE} />
+      <Suspense fallback={null}>
+        <Pagination current={page} total={total} pageSize={PAGE_SIZE} />
+      </Suspense>
     </div>
   );
 }
